@@ -1,5 +1,5 @@
 export type Language = "is" | "en";
-export type Page = "home" | "knowledge" | "experience" | "references" | "webTools";
+export type Page = "home" | "knowledge" | "experience" | "references" | "webTools" | "chatbot";
 
 export type Translations = {
   nav: {
@@ -9,6 +9,22 @@ export type Translations = {
     references: string;
     contactMe: string;
     webTools: string;
+    chatbot: string;
+  };
+  chatbot: {
+    title: string;
+    greeting: string;
+    placeholder: string;
+    send: string;
+    sending: string;
+    newChat: string;
+    missingApiUrl: string;
+    timeout: string;
+    rateLimited: string;
+    serverError: string;
+    httpError: string;
+    networkError: string;
+    invalidResponse: string;
   };
   contactMe: {
     title: string;
@@ -109,6 +125,22 @@ export const translations: Record<Language, Translations> = {
       references: "Meðmælendur",
       contactMe: "Hafa samband",
       webTools: "Vef verkfæri",
+      chatbot: "Spjallforrit",
+    },
+    chatbot: {
+      title: "Spjallforrit",
+      greeting: "Hæ! Hvað má ég hjálpa þér við?",
+      placeholder: "Skrifaðu skilaboð...",
+      send: "Senda",
+      sending: "Sendi...",
+      newChat: "Hefja nýtt samtal",
+      missingApiUrl: "Chatbot API slóð vantar. Stilltu VITE_CHAT_API_URL í umhverfisskrá.",
+      timeout: "Tímalok var náð við að tengjast chatbotinu. Reyndu aftur.",
+      rateLimited: "Of margar fyrirspurnir. Bíddu augnablik og reyndu aftur.",
+      serverError: "Chatbot þjónninn átti í vandræðum. Reyndu aftur síðar.",
+      httpError: "Samskipti við chatbot mistókust.",
+      networkError: "Ekki næst samband við chatbotið. Athugaðu nettenginguna.",
+      invalidResponse: "Chatbot svarið var ekki á réttu sniði.",
     },
     home: {
       personalTitle: "Persónulegar upplýsingar",
@@ -278,6 +310,22 @@ export const translations: Record<Language, Translations> = {
       references: "References",
       contactMe: "Contact",
       webTools: "Web Tools",
+      chatbot: "Chatbot",
+    },
+    chatbot: {
+      title: "Chatbot",
+      greeting: "Hi! How can I help you?",
+      placeholder: "Write a message...",
+      send: "Send",
+      sending: "Sending...",
+      newChat: "Start new chat",
+      missingApiUrl: "The chatbot API URL is missing. Set VITE_CHAT_API_URL in an environment file.",
+      timeout: "The chatbot request timed out. Please try again.",
+      rateLimited: "Too many requests. Please wait a moment and try again.",
+      serverError: "The chatbot server encountered a problem. Please try again later.",
+      httpError: "Communication with the chatbot failed.",
+      networkError: "Could not connect to the chatbot. Check your network connection.",
+      invalidResponse: "The chatbot response was not in the expected format.",
     },
     home: {
       personalTitle: "Personal Information",

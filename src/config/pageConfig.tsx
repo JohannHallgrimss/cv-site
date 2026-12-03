@@ -7,6 +7,7 @@ const Experience = lazy(() => import("../pages/Experience"));
 const References = lazy(() => import("../pages/References"));
 const WebTools = lazy(() => import("../pages/WebTools"));
 const ContactMe = lazy(() => import("../pages/ContactMe"));
+const Chatbot = lazy(() => import("../pages/Chatbot"));
 
 export type PageConfig = {
   id: string;
@@ -60,6 +61,12 @@ export function createPages(t: Translations): PageConfig[] {
       path: "/contact",
       label: "contactMe",
       component: renderLazy(ContactMe, {}),
+    },
+    {
+      id: "chatbot",
+      path: "/chatbot",
+      label: "chatbot",
+      component: renderLazy(Chatbot, {}),
     },
   ];
 }
