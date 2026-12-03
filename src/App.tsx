@@ -6,6 +6,7 @@ import { useTranslation } from "./hooks/useTranslation";
 import { useTheme } from "./contexts/ThemeContext";
 import { createPages, type PageConfig } from "./config/pageConfig";
 import Footer from "./components/Footer";
+import { wakeChatApi } from "./services/chatApi";
 
 const WEB_TOOLS = [
   { id: "all", label: "title" },
@@ -57,6 +58,10 @@ export default function App() {
   const pages = createPages(t);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    wakeChatApi();
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

@@ -51,6 +51,12 @@ export function createPages(t: Translations): PageConfig[] {
       component: renderLazy(References, { title: t.references.title, quotes: t.references.quotes }),
     },
     {
+      id: "chatbot",
+      path: "/chatbot",
+      label: "chatbot",
+      component: renderLazy(Chatbot, {}),
+    },
+    {
       id: "webTools",
       path: "/web-tools",
       label: "webTools",
@@ -62,11 +68,6 @@ export function createPages(t: Translations): PageConfig[] {
       label: "contactMe",
       component: renderLazy(ContactMe, {}),
     },
-    {
-      id: "chatbot",
-      path: "/chatbot",
-      label: "chatbot",
-      component: renderLazy(Chatbot, {}),
-    },
+    
   ];
 }

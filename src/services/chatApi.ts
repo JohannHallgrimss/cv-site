@@ -28,6 +28,23 @@ export type ChatHistoryMessage = {
   text: string;
 };
 
+let wakeRequestStarted = false;
+
+export function wakeChatApi(): void {
+  const baseUrl = import.meta.env.VITE_CHAT_API_URL?.trim();
+  if (!baseUrl || wakeRequestStarted) {
+    return;
+  }
+
+  wakeRequestStarted = true;
+  void fetch(`${baseUrl.replace(/\/$/, "")}/health`, {
+    method: "GET",
+    keepalive: true,
+  }).catch((error: unknown) => {
+    console.warn("Chat API wake-up request failed", error);
+  });
+}
+
 export async function sendChatMessage(
   message: string,
   history: ChatHistoryMessage[] = [],
