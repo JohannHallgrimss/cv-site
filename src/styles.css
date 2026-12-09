@@ -219,7 +219,6 @@ nav a.active {
   gap: 6px;
   padding: 0 !important;
   margin: 0 !important;
-  margin-left: 20px;
   color: inherit;
   font-size: inherit;
   font-family: inherit;
@@ -257,6 +256,10 @@ nav a.active {
   width: 100%;
 }
 
+.nav-submenu-trigger.submenu-open::after {
+  width: 100%;
+}
+
 .chevron-open {
   transform: rotate(180deg) !important;
 }
@@ -264,7 +267,8 @@ nav a.active {
 .submenu {
   position: absolute;
   top: 100%;
-  left: -100%;
+  right: 0;
+  left: auto;
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
@@ -292,7 +296,13 @@ nav a.active {
 .submenu-link:hover {
   background: #f1f5f9;
   color: #2563eb;
-  padding-left: 20px;
+}
+
+.desktop-submenu .submenu-link:first-child {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
 }
 
 /* Dark mode submenu */

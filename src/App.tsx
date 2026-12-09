@@ -106,7 +106,7 @@ export default function App() {
           {pages.map((page) => page.id === "webTools" ? (
             <div key={page.id} className="nav-item-with-submenu" ref={submenuRef}>
               <div
-                className="nav-submenu-trigger"
+                className={`nav-submenu-trigger${submenuOpen ? " submenu-open" : ""}`}
                 onClick={() => setSubmenuOpen(!submenuOpen)}
                 role="button"
                 tabIndex={0}
