@@ -290,7 +290,7 @@ export const translations: Record<Language, Translations> = {
       csvToJsonCopy: "Afrita JSON",
       csvToJsonCopied: "JSON afritað í klippiborð",
       csvToJsonInvalid: "❌ Ógilt CSV inntak",
-      converter: "Umbreytir",
+      converter: "Mælieiningarbreytir",
       converterPlaceholder: "Sláðu inn gildi til að umbreyta",
 
     },
@@ -477,7 +477,7 @@ export const translations: Record<Language, Translations> = {
       csvToJsonCopy: "Copy JSON",
       csvToJsonCopied: "JSON copied to clipboard",
       csvToJsonInvalid: "❌ Invalid CSV input",
-      converter: "Converter",
+      converter: "Unit Converter",
       converterPlaceholder: "Enter value to convert",
     },
     contactMe: {
