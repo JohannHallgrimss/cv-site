@@ -41,7 +41,7 @@ export type Translations = {
     phone: string;
     email: string;
     summaryTitle: string;
-    summaryText: string;
+    summaryText: string | string[];
     downloadCvIs: string;
     downloadCvEn: string;
     linkedIn: string;
@@ -147,8 +147,11 @@ export const translations: Record<Language, Translations> = {
       phone: "Sími: +354 611 4748",
       email: "Email: joh@mi.is",
       summaryTitle: "Samantekt",
-      summaryText:
-        "Senior .NET þróunarsérfræðingur með yfir 15 ára reynslu af hönnun og þróun skalanlegra hugbúnaðarkerfa. Reynsla spannar bakendaþróun, REST API hönnun, gagnagrunnslausanir, samþættingar og uppfærslu eldri .NET kerfa í nútímalegar lausnir. Hef sérstakan áhuga á sjálfvirknivæðingu, AI og lausnum sem bæta skilvirkni.",
+      summaryText: [
+        "Reyndur Senior Full-Stack hugbúnaðarhönnuður og forritari með yfir 18 ára reynslu af þróun, hönnun og viðhaldi hugbúnaðarlausna, einkum í .NET-umhverfi. Hef víðtæka reynslu af bakendaþróun, C#, ASP.NET, .NET Core, REST API, gagnagrunnshönnun og samþættingu við fjölbreytt ytri kerfi og þjónustur.",
+        "Hef tekið þátt í þróun og innleiðingu stórra viðskiptakerfa og sérhæfðra hugbúnaðarlausna fyrir bæði opinberar stofnanir og einkafyrirtæki. Reynsla mín nær meðal annars til CRM-kerfa, greiðslulausna, skjalastjórnunar, rafrænna undirritana, auðkenningar, Microsoft 365- og Google-þjónustu, auk þróunar sérsmíðaðra verkfæra til að sjálfvirknivæða flókin vinnuferli.",
+        "Legg áherslu á vandaða hugbúnaðarhönnun, traustar og skalanlegar lausnir, góða samþættingu kerfa og skilvirka útfærslu tæknilegra lausna. Hef jafnframt mikinn áhuga á nýrri tækni, sérstaklega gervigreind, sjálfvirknivæðingu og notkun gervigreindar í hugbúnaðarþróun. Hef lokið fjórum námskeiðum tengdum hönnun og forritun gervigreindarlausna, meðal annars með áherslu á Claude.",
+      ],
       downloadCvIs: "Sækja ferilskrá",
       downloadCvEn: "Ferilsskrá á ensku",
       linkedIn: "LinkedIn",
@@ -332,8 +335,11 @@ export const translations: Record<Language, Translations> = {
       phone: "Phone: +354 611 4748",
       email: "Email: joh@mi.is",
       summaryTitle: "Summary",
-      summaryText:
-        "Senior Full-Stack software development specialist with over 15 years of experience building scalable .NET solutions. Expertise in backend development, REST API design, databases, and web solutions. Strong interest in AI, automation, and smart solutions.",
+      summaryText: [
+        "Experienced Senior Full-Stack software developer with over 18 years of experience developing, designing, and maintaining software solutions, particularly in the .NET ecosystem. Extensive experience in backend development, C#, ASP.NET, .NET Core, REST APIs, database design, and integration with a wide range of external systems and services.",
+        "Has contributed to the development and implementation of large business systems and custom software solutions for public institutions and private companies. Experience includes CRM systems, payment solutions, document management, electronic signatures, authentication, Microsoft 365 and Google services, and custom tools that automate complex workflows.",
+        "Focuses on high-quality software design, reliable and scalable solutions, system integration, and efficient technical implementation. Also has a strong interest in emerging technology, especially artificial intelligence, automation, and the use of AI in software development. Has completed four courses related to the design and development of AI solutions, including courses focused on Claude.",
+      ],
       downloadCvIs: "CV in Icelandic",
       downloadCvEn: "CV in English",
       linkedIn: "LinkedIn",

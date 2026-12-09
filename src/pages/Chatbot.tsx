@@ -20,6 +20,7 @@ export default function Chatbot() {
   const [error, setError] = useState("");
   const nextId = useRef(2);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -32,6 +33,48 @@ export default function Chatbot() {
         : current,
     );
   }, [cp.greeting]);
+
+  useEffect(() => {
+    const handleSelectAllInBubble = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "a") {
+        return;
+      }
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest("input, textarea, [contenteditable='true']")
+      ) {
+        return;
+      }
+
+      const selection = window.getSelection();
+      const anchorNode = selection?.anchorNode;
+      const anchorElement =
+        anchorNode instanceof Element ? anchorNode : anchorNode?.parentElement;
+      const bubble = anchorElement?.closest(".chatbot-message");
+      if (!selection || !bubble) return;
+
+      event.preventDefault();
+      const range = document.createRange();
+      range.selectNodeContents(bubble);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+
+    document.addEventListener("keydown", handleSelectAllInBubble);
+    return () => document.removeEventListener("keydown", handleSelectAllInBubble);
+  }, []);
+
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+
+    const maxHeight = 180;
+    input.style.height = "auto";
+    input.style.height = `${Math.min(input.scrollHeight, maxHeight)}px`;
+    input.style.overflowY = input.scrollHeight > maxHeight ? "auto" : "hidden";
+  }, [draft]);
 
   const addMessage = (role: ChatMessage["role"], text: string) => {
     setMessages((current) => [
@@ -146,6 +189,7 @@ export default function Chatbot() {
 
       <div className="chatbot-composer">
         <textarea
+          ref={inputRef}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}
