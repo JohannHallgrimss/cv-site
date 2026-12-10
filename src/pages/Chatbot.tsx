@@ -3,7 +3,7 @@ import { CheckIcon, ClipboardDocumentIcon, ExclamationCircleIcon } from "@heroic
 import ReactMarkdown from "react-markdown";
 import LazyMotion from "../components/LazyMotion";
 import { useTranslation } from "../hooks/useTranslation";
-import { ChatApiError, sendChatMessage, type ChatHistoryMessage } from "../services/chatApi";
+import { ChatApiError, streamChatMessage, type ChatHistoryMessage } from "../services/chatApi";
 
 type ChatMessage = {
   id: number;
@@ -101,11 +101,31 @@ export default function Chatbot() {
     setError("");
     setFailedRequest(null);
     setIsSending(true);
+    let replyMessageId: number | null = null;
 
     try {
-      const reply = await sendChatMessage(message, history);
-      addMessage("assistant", reply);
+      await streamChatMessage(message, history, (chunk) => {
+        if (!chunk) return;
+
+        if (replyMessageId === null) {
+          const messageId = nextId.current++;
+          replyMessageId = messageId;
+          setMessages((current) => [
+            ...current,
+            { id: messageId, role: "assistant", text: chunk },
+          ]);
+          return;
+        }
+
+        const messageId = replyMessageId;
+        setMessages((current) => current.map((item) =>
+          item.id === messageId ? { ...item, text: item.text + chunk } : item,
+        ));
+      });
     } catch (chatError) {
+      if (replyMessageId !== null) {
+        setMessages((current) => current.filter((item) => item.id !== replyMessageId));
+      }
       if (chatError instanceof ChatApiError) {
         setError(getErrorMessage(chatError));
       } else {
