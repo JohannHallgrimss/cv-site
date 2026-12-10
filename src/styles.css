@@ -1130,13 +1130,30 @@ html.dark-mode {
 }
 
 html.dark-mode body {
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-primary);
   color: var(--text-primary);
+}
+
+html.dark-mode #root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-primary);
+}
+
+html.dark-mode body::before {
+  background: none;
 }
 
 html.dark-mode header {
   background: var(--header-bg);
   box-shadow: 0 6px 8px -6px rgba(59, 130, 246, 0.3);
+}
+
+html.dark-mode footer {
+  background: var(--header-bg);
+  box-shadow: 0 6px 8px -6px rgba(59, 130, 246, 0.3) inset;
 }
 
 html.dark-mode nav a {
@@ -1224,10 +1241,6 @@ html.dark-mode .theme-toggle:hover {
   background: rgba(96, 165, 250, 0.1);
 }
 
-html.dark-mode body::before {
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent);
-}
-
 html.dark-mode a {
   color: #60a5fa;
 }
@@ -1269,6 +1282,12 @@ html.dark-mode :focus-visible {
   margin: 0;
 }
 
+.chatbot-notice {
+  margin: -8px 0 16px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
 .chatbot-new-chat {
   flex: 0 0 auto;
   margin: 0;
@@ -1294,16 +1313,126 @@ html.dark-mode :focus-visible {
   max-width: 82%;
   padding: 10px 14px;
   border-radius: 14px;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.45;
 }
 
 .chatbot-message-assistant {
   align-self: flex-start;
+  width: fit-content;
+  max-width: 82%;
+  padding-bottom: 42px;
   background: #e2e8f0;
   color: #0f172a;
   border-bottom-left-radius: 3px;
+}
+
+.chatbot-markdown > :first-child {
+  margin-top: 0;
+}
+
+.chatbot-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.chatbot-message-assistant p {
+  margin: 0 0 0.65em;
+}
+
+.chatbot-message-assistant ul,
+.chatbot-message-assistant ol {
+  margin: 0.4em 0;
+  padding-left: 1.35em;
+}
+
+.chatbot-message-assistant li + li {
+  margin-top: 0.25em;
+}
+
+.chatbot-message-assistant pre {
+  overflow-x: auto;
+  padding: 0.7em;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.chatbot-message-assistant code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.chatbot-message-assistant pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.chatbot-message-assistant a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+button.chatbot-message-action,
+button.chatbot-retry {
+  min-height: 0;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+button.chatbot-message-action {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: transparent;
+  transition: color var(--transition-fast);
+}
+
+button.chatbot-message-action svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chatbot-copy-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button.chatbot-retry:hover {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+button.chatbot-message-action:focus-visible,
+button.chatbot-retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+button.chatbot-message-action:hover {
+  background: transparent;
+  color: #1d4ed8;
 }
 
 .chatbot-message-assistant::before {
@@ -1322,6 +1451,7 @@ html.dark-mode :focus-visible {
   background: #2563eb;
   color: white;
   border-bottom-right-radius: 3px;
+  white-space: pre-wrap;
 }
 
 .chatbot-message-user::before {
@@ -1370,6 +1500,10 @@ html.dark-mode :focus-visible {
 }
 
 .chatbot-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 12px;
   padding: 10px 12px;
   border: 1px solid #fca5a5;
@@ -1459,6 +1593,32 @@ html.dark-mode .chatbot-message-assistant,
 html.dark-mode .chatbot-loading {
   background: #334155;
   color: #f1f5f9;
+}
+
+html.dark-mode .chatbot-notice {
+  color: #94a3b8;
+}
+
+html.dark-mode .chatbot-message-assistant code {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+html.dark-mode .chatbot-message-assistant a,
+html.dark-mode button.chatbot-message-action,
+html.dark-mode button.chatbot-retry {
+  color: #93c5fd;
+}
+
+html.dark-mode button.chatbot-message-action {
+  background: transparent;
+}
+
+html.dark-mode button.chatbot-message-action:hover {
+  background: transparent;
+}
+
+html.dark-mode button.chatbot-retry:hover {
+  background: rgba(96, 165, 250, 0.12);
 }
 
 html.dark-mode .chatbot-composer textarea {

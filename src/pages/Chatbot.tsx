@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { CheckIcon, ClipboardDocumentIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
+import ReactMarkdown from "react-markdown";
 import LazyMotion from "../components/LazyMotion";
 import { useTranslation } from "../hooks/useTranslation";
 import { ChatApiError, sendChatMessage, type ChatHistoryMessage } from "../services/chatApi";
@@ -7,6 +9,16 @@ type ChatMessage = {
   id: number;
   role: "assistant" | "user";
   text: string;
+};
+
+type FailedRequest = {
+  message: string;
+  history: ChatHistoryMessage[];
+};
+
+type CopyStatus = {
+  messageId: number;
+  status: "copied" | "failed";
 };
 
 export default function Chatbot() {
@@ -18,6 +30,8 @@ export default function Chatbot() {
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
+  const [failedRequest, setFailedRequest] = useState<FailedRequest | null>(null);
+  const [copyStatus, setCopyStatus] = useState<CopyStatus | null>(null);
   const nextId = useRef(2);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -83,6 +97,26 @@ export default function Chatbot() {
     ]);
   };
 
+  const requestReply = async (message: string, history: ChatHistoryMessage[]) => {
+    setError("");
+    setFailedRequest(null);
+    setIsSending(true);
+
+    try {
+      const reply = await sendChatMessage(message, history);
+      addMessage("assistant", reply);
+    } catch (chatError) {
+      if (chatError instanceof ChatApiError) {
+        setError(getErrorMessage(chatError));
+      } else {
+        setError(cp.networkError);
+      }
+      setFailedRequest({ message, history });
+    } finally {
+      setIsSending(false);
+    }
+  };
+
   const getErrorMessage = (chatError: ChatApiError) => {
     switch (chatError.kind) {
       case "missing-url":
@@ -108,25 +142,26 @@ export default function Chatbot() {
     if (message.length > 4000) return;
 
     setDraft("");
-    setError("");
+    setCopyStatus(null);
     addMessage("user", message);
-    setIsSending(true);
+    const history: ChatHistoryMessage[] = messages.slice(1).map(({ role, text }) => ({
+      role,
+      text,
+    }));
+    await requestReply(message, history);
+  };
 
+  const retryMessage = () => {
+    if (!failedRequest || isSending) return;
+    void requestReply(failedRequest.message, failedRequest.history);
+  };
+
+  const copyMessage = async (message: ChatMessage) => {
     try {
-      const history: ChatHistoryMessage[] = messages.slice(1).map(({ role, text }) => ({
-        role,
-        text,
-      }));
-      const reply = await sendChatMessage(message, history);
-      addMessage("assistant", reply);
-    } catch (chatError) {
-      if (chatError instanceof ChatApiError) {
-        setError(getErrorMessage(chatError));
-      } else {
-        setError(cp.networkError);
-      }
-    } finally {
-      setIsSending(false);
+      await navigator.clipboard.writeText(message.text);
+      setCopyStatus({ messageId: message.id, status: "copied" });
+    } catch {
+      setCopyStatus({ messageId: message.id, status: "failed" });
     }
   };
 
@@ -142,6 +177,8 @@ export default function Chatbot() {
     setMessages([{ id: nextId.current++, role: "assistant", text: cp.greeting }]);
     setDraft("");
     setError("");
+    setFailedRequest(null);
+    setCopyStatus(null);
   };
 
   return (
@@ -161,16 +198,58 @@ export default function Chatbot() {
           {cp.newChat}
         </button>
       </div>
+      <p className="chatbot-notice">{cp.notice}</p>
 
       <div className="chatbot-messages" role="log" aria-live="polite">
-        {messages.map((message) => (
-          <div
-            key={message.id}
-            className={`chatbot-message chatbot-message-${message.role}`}
-          >
-            {message.text}
-          </div>
-        ))}
+        {messages.map((message) => {
+          if (message.role === "assistant") {
+            const status = copyStatus?.messageId === message.id
+              ? copyStatus.status
+              : null;
+
+            return (
+              <div
+                key={message.id}
+                className="chatbot-message chatbot-message-assistant"
+              >
+                <div className="chatbot-markdown">
+                  <ReactMarkdown>{message.text}</ReactMarkdown>
+                </div>
+                <button
+                  type="button"
+                  className="chatbot-message-action"
+                  onClick={() => void copyMessage(message)}
+                  aria-label={cp.copy}
+                  title={status === "copied"
+                    ? cp.copied
+                    : status === "failed" ? cp.copyFailed : cp.copy}
+                >
+                  {status === "copied" ? (
+                    <CheckIcon aria-hidden="true" />
+                  ) : status === "failed" ? (
+                    <ExclamationCircleIcon aria-hidden="true" />
+                  ) : (
+                    <ClipboardDocumentIcon aria-hidden="true" />
+                  )}
+                </button>
+                <span className="chatbot-copy-status" aria-live="polite">
+                  {status === "copied"
+                    ? cp.copied
+                    : status === "failed" ? cp.copyFailed : ""}
+                </span>
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={message.id}
+              className="chatbot-message chatbot-message-user"
+            >
+              {message.text}
+            </div>
+          );
+        })}
         {isSending && (
           <div className="chatbot-loading" aria-label={cp.sending}>
             <span />
@@ -183,7 +262,17 @@ export default function Chatbot() {
 
       {error && (
         <div className="chatbot-error" role="alert">
-          {error}
+          <span>{error}</span>
+          {failedRequest && (
+            <button
+              type="button"
+              className="chatbot-retry"
+              onClick={retryMessage}
+              disabled={isSending}
+            >
+              {isSending ? cp.sending : cp.retry}
+            </button>
+          )}
         </div>
       )}
 

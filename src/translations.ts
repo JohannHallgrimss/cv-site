@@ -13,11 +13,16 @@ export type Translations = {
   };
   chatbot: {
     title: string;
+    notice: string;
     greeting: string;
     placeholder: string;
     send: string;
     sending: string;
     newChat: string;
+    retry: string;
+    copy: string;
+    copied: string;
+    copyFailed: string;
     missingApiUrl: string;
     timeout: string;
     rateLimited: string;
@@ -129,11 +134,16 @@ export const translations: Record<Language, Translations> = {
     },
     chatbot: {
       title: "AI Spjallforrit",
-      greeting: "Hæ! Hvað má ég hjálpa þér við?",
+      notice: "Þú getur spjallað um daginn og veginn eða spurt um Jóhann. Svör geta verið ónákvæm; staðfestu mikilvægar upplýsingar.",
+      greeting: "Hæ! Hvað má ég hjálpa þér við? Athugaðu að það gæti tekið smá tima fyrir mig að vakna.",
       placeholder: "Skrifaðu skilaboð...",
       send: "Senda",
       sending: "Sendi...",
       newChat: "Hefja nýtt samtal",
+      retry: "Reyna aftur",
+      copy: "Afrita",
+      copied: "Afritað",
+      copyFailed: "Ekki tókst að afrita",
       missingApiUrl: "Chatbot API slóð vantar. Stilltu VITE_CHAT_API_URL í umhverfisskrá.",
       timeout: "Tímalok var náð við að tengjast chatbotinu. Reyndu aftur.",
       rateLimited: "Of margar fyrirspurnir. Bíddu augnablik og reyndu aftur.",
@@ -317,11 +327,16 @@ export const translations: Record<Language, Translations> = {
     },
     chatbot: {
       title: "AI Chatbot",
-      greeting: "Hi! How can I help you?",
+      notice: "Feel free to chat about everyday topics or ask about Jóhann. Responses may be inaccurate; please verify important information.",
+      greeting: "Hi! How can I help you? Please note that it may take a moment for me to wake up.",
       placeholder: "Write a message...",
       send: "Send",
       sending: "Sending...",
       newChat: "Start new chat",
+      retry: "Try again",
+      copy: "Copy",
+      copied: "Copied",
+      copyFailed: "Could not copy",
       missingApiUrl: "The chatbot API URL is missing. Set VITE_CHAT_API_URL in an environment file.",
       timeout: "The chatbot request timed out. Please try again.",
       rateLimited: "Too many requests. Please wait a moment and try again.",
