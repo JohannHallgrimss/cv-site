@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor.motion-C4SObs_R.js","assets/vendor.react-D4VlmPmh.js","assets/vendor-BTJNieSq.js"])))=>i.map(i=>d[i]);
-import{_ as i}from"./index-CvMg7gyV.js";import{j as o,r as s,k as a}from"./vendor.react-D4VlmPmh.js";const n=a.lazy(async()=>{const t=await i(()=>import("./vendor.motion-C4SObs_R.js"),__vite__mapDeps([0,1,2]));return{default:({children:e,...r})=>a.createElement(t.motion.div,r,e)}});function _(t){return o.jsx(s.Suspense,{fallback:o.jsx("div",{...t}),children:o.jsx(n,{...t})})}export{_ as L};
