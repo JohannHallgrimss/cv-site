@@ -105,7 +105,7 @@ export async function streamChatMessage(
   message: string,
   history: ChatHistoryMessage[],
   onChunk: (chunk: string) => void,
-  timeoutMs = 60000,
+  timeoutMs = 90000,
 ): Promise<void> {
   const baseUrl = import.meta.env.VITE_CHAT_API_URL?.trim();
   if (!baseUrl) {
