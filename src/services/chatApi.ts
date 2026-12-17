@@ -28,6 +28,13 @@ export type ChatHistoryMessage = {
   text: string;
 };
 
+export const chatPersonalities = ["normal", "witty", "marvin", "eddy"] as const;
+export type ChatPersonality = typeof chatPersonalities[number];
+
+export function isChatPersonality(value: string): value is ChatPersonality {
+  return chatPersonalities.some((personality) => personality === value);
+}
+
 let wakeRequestStarted = false;
 
 export function wakeChatApi(): void {
@@ -104,6 +111,7 @@ export async function sendChatMessage(
 export async function streamChatMessage(
   message: string,
   history: ChatHistoryMessage[],
+  personality: ChatPersonality,
   onChunk: (chunk: string) => void,
   timeoutMs = 90000,
 ): Promise<void> {
@@ -123,7 +131,7 @@ export async function streamChatMessage(
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ message, history }),
+      body: JSON.stringify({ message, history, personality }),
       signal: controller.signal,
     });
 

@@ -3,7 +3,14 @@ import { CheckIcon, ClipboardDocumentIcon, ExclamationCircleIcon } from "@heroic
 import ReactMarkdown from "react-markdown";
 import LazyMotion from "../components/LazyMotion";
 import { useTranslation } from "../hooks/useTranslation";
-import { ChatApiError, streamChatMessage, type ChatHistoryMessage } from "../services/chatApi";
+import {
+  ChatApiError,
+  chatPersonalities,
+  isChatPersonality,
+  streamChatMessage,
+  type ChatHistoryMessage,
+  type ChatPersonality,
+} from "../services/chatApi";
 
 type ChatMessage = {
   id: number;
@@ -14,6 +21,7 @@ type ChatMessage = {
 type FailedRequest = {
   message: string;
   history: ChatHistoryMessage[];
+  personality: ChatPersonality;
 };
 
 type CopyStatus = {
@@ -27,6 +35,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 1, role: "assistant", text: cp.greeting },
   ]);
+  const [personality, setPersonality] = useState<ChatPersonality>("witty");
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
@@ -97,14 +106,18 @@ export default function Chatbot() {
     ]);
   };
 
-  const requestReply = async (message: string, history: ChatHistoryMessage[]) => {
+  const requestReply = async (
+    message: string,
+    history: ChatHistoryMessage[],
+    selectedPersonality: ChatPersonality,
+  ) => {
     setError("");
     setFailedRequest(null);
     setIsSending(true);
     let replyMessageId: number | null = null;
 
     try {
-      await streamChatMessage(message, history, (chunk) => {
+      await streamChatMessage(message, history, selectedPersonality, (chunk) => {
         if (!chunk) return;
 
         if (replyMessageId === null) {
@@ -131,7 +144,7 @@ export default function Chatbot() {
       } else {
         setError(cp.networkError);
       }
-      setFailedRequest({ message, history });
+      setFailedRequest({ message, history, personality: selectedPersonality });
     } finally {
       setIsSending(false);
     }
@@ -168,12 +181,16 @@ export default function Chatbot() {
       role,
       text,
     }));
-    await requestReply(message, history);
+    await requestReply(message, history, personality);
   };
 
   const retryMessage = () => {
     if (!failedRequest || isSending) return;
-    void requestReply(failedRequest.message, failedRequest.history);
+    void requestReply(
+      failedRequest.message,
+      failedRequest.history,
+      failedRequest.personality,
+    );
   };
 
   const copyMessage = async (message: ChatMessage) => {
@@ -219,6 +236,41 @@ export default function Chatbot() {
         </button>
       </div>
       <p className="chatbot-notice">{cp.notice}</p>
+      <div className="chatbot-personality-picker">
+        <label htmlFor="chatbot-personality">{cp.personalityLabel}</label>
+        <div className="chatbot-personality-control">
+          <select
+            id="chatbot-personality"
+            className="chatbot-personality-select"
+            value={personality}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
+              if (isChatPersonality(value)) setPersonality(value);
+            }}
+            disabled={isSending}
+          >
+            {chatPersonalities.map((option) => (
+              <option key={option} value={option}>
+                {cp.personalities[option]}
+              </option>
+            ))}
+          </select>
+          <svg
+            className="chatbot-personality-chevron"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m5 7.5 5 5 5-5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
 
       <div className="chatbot-messages" role="log" aria-live="polite">
         {messages.map((message) => {

@@ -1288,6 +1288,73 @@ html.dark-mode :focus-visible {
   font-size: 0.9rem;
 }
 
+.chatbot-personality-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: -4px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  background: linear-gradient(120deg, #f8fafc, #eff6ff);
+}
+
+.chatbot-personality-picker label {
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chatbot-personality-control {
+  position: relative;
+  min-width: 190px;
+}
+
+.chatbot-personality-select {
+  width: 100%;
+  min-height: 42px;
+  appearance: none;
+  padding: 0 40px 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.chatbot-personality-select:hover:not(:disabled) {
+  border-color: #93c5fd;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.1);
+}
+
+.chatbot-personality-select:focus-visible {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.chatbot-personality-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.chatbot-personality-chevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
 .chatbot-new-chat {
   flex: 0 0 auto;
   margin: 0;
@@ -1599,6 +1666,25 @@ html.dark-mode .chatbot-notice {
   color: #94a3b8;
 }
 
+html.dark-mode .chatbot-personality-picker {
+  border-color: #334155;
+  background: linear-gradient(120deg, #1e293b, #172554);
+}
+
+html.dark-mode .chatbot-personality-picker label {
+  color: #cbd5e1;
+}
+
+html.dark-mode .chatbot-personality-select {
+  border-color: #475569;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+html.dark-mode .chatbot-personality-chevron {
+  color: #94a3b8;
+}
+
 html.dark-mode .chatbot-message-assistant code {
   background: rgba(15, 23, 42, 0.55);
 }
@@ -1669,6 +1755,16 @@ html.dark-mode .chatbot-character-count {
   .chatbot-composer {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .chatbot-personality-picker {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chatbot-personality-control {
+    width: 100%;
   }
 
   .chatbot-composer button {

@@ -14,6 +14,13 @@ export type Translations = {
   chatbot: {
     title: string;
     notice: string;
+    personalityLabel: string;
+    personalities: {
+      normal: string;
+      witty: string;
+      marvin: string;
+      eddy: string;
+    };
     greeting: string;
     placeholder: string;
     send: string;
@@ -135,6 +142,13 @@ export const translations: Record<Language, Translations> = {
     chatbot: {
       title: "AI Spjallforrit",
       notice: "Þú getur spjallað um daginn og veginn eða spurt um Jóhann. Svör geta verið ónákvæm; staðfestu mikilvægar upplýsingar.",
+      personalityLabel: "Persónuleiki spjallforrits:",
+      personalities: {
+        normal: "Venjulegur",
+        witty: "Findinn",
+        marvin: "Marvin (þunglyndur)",
+        eddy: "Eddy (glaðlyndur)",
+      },
       greeting: "Hæ! Hvað má ég hjálpa þér við? Athugaðu að það gæti tekið smá tima fyrir mig að vakna.",
       placeholder: "Skrifaðu skilaboð...",
       send: "Senda",
@@ -328,6 +342,13 @@ export const translations: Record<Language, Translations> = {
     chatbot: {
       title: "AI Chatbot",
       notice: "Feel free to chat about everyday topics or ask about Jóhann. Responses may be inaccurate; please verify important information.",
+      personalityLabel: "Chatbot personality:",
+      personalities: {
+        normal: "Normal",
+        witty: "Witty",
+        marvin: "Marvin (gloomy)",
+        eddy: "Eddy (cheerful)",
+      },
       greeting: "Hi! How can I help you? Please note that it may take a moment for me to wake up.",
       placeholder: "Write a message...",
       send: "Send",
