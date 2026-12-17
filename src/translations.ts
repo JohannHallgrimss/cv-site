@@ -19,7 +19,7 @@ export type Translations = {
       normal: string;
       witty: string;
       marvin: string;
-      eddy: string;
+      eddie: string;
     };
     greeting: string;
     placeholder: string;
@@ -147,7 +147,7 @@ export const translations: Record<Language, Translations> = {
         normal: "Venjulegur",
         witty: "Findinn",
         marvin: "Marvin (þunglyndur)",
-        eddy: "Eddy (glaðlyndur)",
+        eddie: "Eddie (glaðlyndur)",
       },
       greeting: "Hæ! Hvað má ég hjálpa þér við? Athugaðu að það gæti tekið smá tima fyrir mig að vakna.",
       placeholder: "Skrifaðu skilaboð...",
@@ -347,7 +347,7 @@ export const translations: Record<Language, Translations> = {
         normal: "Normal",
         witty: "Witty",
         marvin: "Marvin (gloomy)",
-        eddy: "Eddy (cheerful)",
+        eddie: "Eddie (cheerful)",
       },
       greeting: "Hi! How can I help you? Please note that it may take a moment for me to wake up.",
       placeholder: "Write a message...",

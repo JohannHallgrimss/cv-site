@@ -28,7 +28,7 @@ export type ChatHistoryMessage = {
   text: string;
 };
 
-export const chatPersonalities = ["normal", "witty", "marvin", "eddy"] as const;
+export const chatPersonalities = ["normal", "witty", "marvin", "eddie"] as const;
 export type ChatPersonality = typeof chatPersonalities[number];
 
 export function isChatPersonality(value: string): value is ChatPersonality {
