@@ -239,7 +239,7 @@ export const translations: Record<Language, Translations> = {
           ],
         },
         {
-          heading: "Five Degrees 2014 - 2016",
+          heading: "Five Degrees 2014 - 2015",
           paragraph: "Starfaði að þróun fjármálalausna hjá Five Degrees með áherslu á vef- og samþættingarlausnir fyrir banka- og fjármálafyrirtæki.",
           bullets: [
             "Þróaði net- og þjónustuhliðarkerfi fyrir fjármálageirann.",
@@ -262,6 +262,16 @@ export const translations: Record<Language, Translations> = {
             "Hönnun og forritun verkfæris sem skannar reikninga og flytur inn í bókhaldskerfið SAP.",
             "Verkfæri fyrir skönnun pósts almennings fyrir Epóst (Mappan). Verkfærið skannaði strikamerki sem flokkunarvélin prentaði á umslögin til að finna réttan einstakling, þjappaði bréfum saman í zip skrá og sendi með FTP með öruggum netsamskiptum.",
             "Verkfæri sem tók við reikningum og greiðsluseðlum frá Epóst til að strikamerkja eða OMR merkja skjöl fyrir pökkunarvél, svo réttur pappír færi í sama umslag þegar hann var prentaður.",
+          ],
+        },
+        {
+          heading: "Leto 2009 - 2011",
+          paragraph: "Starfaði að þróun á .NET kerfum tegndum skoost sem var samfélagsmiðill fyrir fyrirtæki og stofnanir.",
+          bullets: [
+            "Þróaði net- og og vef forrit.",
+            "þróaði afkastamikið póst forrit sem notaði 8 tilvik áf smpt á átta Linux netþjónum.",
+            "Bjó til winforms forrit itl að yfirfara og fjárðlæga olöglegar upplýsingar sem notendur sendu inn.",
+            "Tók þá í viðhaldi og þróun á kjarnakerfinu sem var í .NET og SQL Server.",
           ],
         },
       ],
@@ -438,7 +448,7 @@ export const translations: Record<Language, Translations> = {
           ],
         },
         {
-          heading: "Five Degrees 2014 - 2016",
+          heading: "Five Degrees 2014 - 2015",
           paragraph: "Worked on financial software and integration solutions at Five Degrees, focusing on web and service platforms for banking and finance clients.",
           bullets: [
             "Developed web and service-based financial systems.",
@@ -462,6 +472,16 @@ export const translations: Record<Language, Translations> = {
             "Developed a mail scanning tool for public mail for Epost (Mappan), scanning envelope barcodes to identify recipients, compressing processed mail into zip files, and sending them over secure FTP.",
             "Built a tool to receive invoices and payment slips from Epost and barcode/OMR-mark them for packaging machines so the correct paper ended up in the matching envelope after printing.",
           ],
+          },
+          {
+            heading: "Leto 2009 - 2011",
+            paragraph: "Worked on the development of .NET systems related to Skoost, a social media platform for businesses and institutions.",
+            bullets: [
+              "Developed web and web applications.",
+              "Developed a high-performance mail application using 8 instances of SMTP on eight Linux servers.",
+              "Created a WinForms application to review and validate user-submitted information.",
+              "Maintained and developed the core system built in .NET and SQL Server.",
+            ],  
         },
       ],
     },
