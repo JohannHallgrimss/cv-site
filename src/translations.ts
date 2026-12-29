@@ -183,7 +183,7 @@ export const translations: Record<Language, Translations> = {
     knowledge: {
       educationTitle: "Menntun",
       educationItems: [
-        "2016 Claud AI námskeið - Hönnun og forritun á og með Gervigreind, CCA-F",
+        "2026 Claude AI námskeið - Hönnun og forritun á og með Gervigreind, CCA-F",
         "2009 Háskólinn í Reykjavík, B.Sc. í Tölvunarfræði",
         "2007 Háskólinn í Reykjavík, Kerfisfræði",
         "2003 Nýi Tölvu- og viðskiptaskólinn, diplóma í MCP (Microsoft Certified Professional) og MCSE (Microsoft Certified Systems Engineer)",
