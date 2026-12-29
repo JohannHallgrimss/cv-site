@@ -383,7 +383,7 @@ export const translations: Record<Language, Translations> = {
     knowledge: {
       educationTitle: "Education",
       educationItems: [
-        "2016 Claud AI course - Design and programming with and of Artificial Intelligence, CCA-F",
+        "2026 Claude AI course - Design and programming with and of Artificial Intelligence, CCA-F",
         "2009 University of Reykjavík, B.Sc. in Computer Science",
         "2007 University of Reykjavík, Systems Engineering",
         "2003 New Computer and Business School, diploma in MCP (Microsoft Certified Professional) and MCSE (Microsoft Certified Systems Engineer)",
